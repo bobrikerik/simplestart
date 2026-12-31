@@ -6,5 +6,8 @@
  "item.simplestart.acacia_bark": "Acacia Bark",
  "item.simplestart.dark_oak_bark": "Dark Oak Bark",
  "item.simplestart.mangrove_bark": "Mangrove Bark",
- "item.simplestart.cherry_bark": "Cherry Bark"
+ "item.simplestart.cherry_bark": "Cherry Bark",
+ "item.simplestart.kindling": "Kindling",
+ "block.simplestart.tinder": "Tinder",
+ "block.simplestart.campfire": "Primitive Campfire"
 }

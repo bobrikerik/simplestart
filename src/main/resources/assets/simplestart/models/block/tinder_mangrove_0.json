@@ -1,0 +1,106 @@
+{
+ "textures": {
+  "b": "minecraft:block/mangrove_log",
+  "s": "minecraft:block/stripped_mangrove_log",
+  "g": "minecraft:block/magma",
+  "particle": "minecraft:block/mangrove_log"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    6
+   ],
+   "to": [
+    11,
+    1,
+    10
+   ],
+   "faces": {
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    },
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    6
+   ],
+   "to": [
+    11,
+    2,
+    7
+   ],
+   "faces": {
+    "up": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    },
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    9
+   ],
+   "to": [
+    11,
+    2,
+    10
+   ],
+   "faces": {
+    "up": {
+     "texture": "#s"
+    },
+    "down": {
+     "texture": "#s"
+    },
+    "north": {
+     "texture": "#s"
+    },
+    "south": {
+     "texture": "#s"
+    },
+    "east": {
+     "texture": "#s"
+    },
+    "west": {
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

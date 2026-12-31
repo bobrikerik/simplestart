@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "stage=0,wood=0": {
+   "model": "simplestart:block/tinder_oak_0"
+  },
+  "stage=1,wood=0": {
+   "model": "simplestart:block/tinder_oak_1"
+  },
+  "stage=2,wood=0": {
+   "model": "simplestart:block/tinder_oak_2"
+  },
+  "stage=0,wood=1": {
+   "model": "simplestart:block/tinder_spruce_0"
+  },
+  "stage=1,wood=1": {
+   "model": "simplestart:block/tinder_spruce_1"
+  },
+  "stage=2,wood=1": {
+   "model": "simplestart:block/tinder_spruce_2"
+  },
+  "stage=0,wood=2": {
+   "model": "simplestart:block/tinder_birch_0"
+  },
+  "stage=1,wood=2": {
+   "model": "simplestart:block/tinder_birch_1"
+  },
+  "stage=2,wood=2": {
+   "model": "simplestart:block/tinder_birch_2"
+  },
+  "stage=0,wood=3": {
+   "model": "simplestart:block/tinder_jungle_0"
+  },
+  "stage=1,wood=3": {
+   "model": "simplestart:block/tinder_jungle_1"
+  },
+  "stage=2,wood=3": {
+   "model": "simplestart:block/tinder_jungle_2"
+  },
+  "stage=0,wood=4": {
+   "model": "simplestart:block/tinder_acacia_0"
+  },
+  "stage=1,wood=4": {
+   "model": "simplestart:block/tinder_acacia_1"
+  },
+  "stage=2,wood=4": {
+   "model": "simplestart:block/tinder_acacia_2"
+  },
+  "stage=0,wood=5": {
+   "model": "simplestart:block/tinder_dark_oak_0"
+  },
+  "stage=1,wood=5": {
+   "model": "simplestart:block/tinder_dark_oak_1"
+  },
+  "stage=2,wood=5": {
+   "model": "simplestart:block/tinder_dark_oak_2"
+  },
+  "stage=0,wood=6": {
+   "model": "simplestart:block/tinder_mangrove_0"
+  },
+  "stage=1,wood=6": {
+   "model": "simplestart:block/tinder_mangrove_1"
+  },
+  "stage=2,wood=6": {
+   "model": "simplestart:block/tinder_mangrove_2"
+  },
+  "stage=0,wood=7": {
+   "model": "simplestart:block/tinder_cherry_0"
+  },
+  "stage=1,wood=7": {
+   "model": "simplestart:block/tinder_cherry_1"
+  },
+  "stage=2,wood=7": {
+   "model": "simplestart:block/tinder_cherry_2"
+  }
+ }
+}

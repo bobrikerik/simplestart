@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "simplestart:block/campfire_0"
+  },
+  "stage=1": {
+   "model": "simplestart:block/campfire_1"
+  },
+  "stage=2": {
+   "model": "simplestart:block/campfire_2"
+  },
+  "stage=3": {
+   "model": "simplestart:block/campfire_3"
+  }
+ }
+}

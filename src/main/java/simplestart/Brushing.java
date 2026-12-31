@@ -75,11 +75,15 @@ public class Brushing {
         progress.lastStroke = level.getGameTime();
         progress.strokes++;
 
+        // Light cracks show progress, even when there is nothing to find
+        int crackId = -1 - player.getId();
         if (progress.strokes < STROKES) {
+            level.destroyBlockProgress(crackId, pos, progress.strokes / 4);
             ServerPlayNetworking.send(player,
                     new BrushPayload(pos, target.getDirection(), progress.find, progress.strokes * 4 / STROKES));
             return;
         }
+        level.destroyBlockProgress(crackId, pos, -1);
         BLOCKS.remove(key);
         ServerPlayNetworking.send(player, new BrushPayload(pos, target.getDirection(), ItemStack.EMPTY, 0));
         level.setBlock(pos, result.defaultBlockState(), 3);

@@ -3,6 +3,8 @@ package simplestart;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.RenderType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
@@ -19,6 +21,8 @@ public class SimpleStartClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BlockRenderLayerMap.INSTANCE.putBlock(Fire.CAMPFIRE, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(Fire.TINDER, RenderType.cutout());
         ClientPlayNetworking.registerGlobalReceiver(BrushPayload.TYPE, (payload, context) -> {
             showing = payload;
             timeLeft = 15;
