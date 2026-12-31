@@ -9,5 +9,8 @@
  "item.simplestart.cherry_bark": "Cherry Bark",
  "item.simplestart.kindling": "Kindling",
  "block.simplestart.tinder": "Tinder",
- "block.simplestart.campfire": "Primitive Campfire"
+ "block.simplestart.resin": "Spruce Resin",
+ "item.simplestart.resin_tar": "Resin Tar",
+ "item.simplestart.flint_hatchet": "Flint Hatchet",
+ "config.jade.plugin_simplestart.campfire": "Simple Start campfire"
 }

@@ -4,7 +4,11 @@
  "compatibilityLevel": "JAVA_21",
  "mixins": [
   "BlockBehaviourMixin",
-  "BrushItemMixin"
+  "BrushItemMixin",
+  "CampfireBlockMixin",
+  "CampfireEntityMixin",
+  "LightMixin",
+  "TreeFeatureMixin"
  ],
  "injectors": {
   "defaultRequire": 1

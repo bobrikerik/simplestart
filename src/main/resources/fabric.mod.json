@@ -10,6 +10,9 @@
   ],
   "client": [
    "simplestart.SimpleStartClient"
+  ],
+  "jade": [
+   "simplestart.JadeCompat"
   ]
  },
  "mixins": [

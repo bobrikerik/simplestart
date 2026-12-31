@@ -16,3 +16,14 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+dependencies {
+    // Only needed to compile the timer display; the mod runs without Jade
+    modCompileOnly 'maven.modrinth:jade:15.10.6+fabric'
+}

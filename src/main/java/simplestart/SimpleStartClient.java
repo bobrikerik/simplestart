@@ -21,7 +21,7 @@ public class SimpleStartClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        BlockRenderLayerMap.INSTANCE.putBlock(Fire.CAMPFIRE, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(Fire.RESIN, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(Fire.TINDER, RenderType.cutout());
         ClientPlayNetworking.registerGlobalReceiver(BrushPayload.TYPE, (payload, context) -> {
             showing = payload;

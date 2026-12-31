@@ -4,6 +4,16 @@ import java.util.List;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +37,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -35,15 +44,26 @@ public class Fire {
     private static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry");
     // One strike in this many succeeds, in the same order as the woods
     private static final int[] ODDS = {12, 8, 6, 18, 12, 12, 18, 10};
-    private static final int[] LIGHT = {0, 6, 10, 15};
 
     public static final Block TINDER = Registry.register(BuiltInRegistries.BLOCK, id("tinder"),
             new TinderBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().sound(SoundType.GRASS)));
-    public static final Block CAMPFIRE = Registry.register(BuiltInRegistries.BLOCK, id("campfire"),
-            new CampBlock(BlockBehaviour.Properties.of().strength(1.0F).noOcclusion().forceSolidOn().sound(SoundType.WOOD)
-                    .lightLevel(state -> LIGHT[state.getValue(CampBlock.STAGE)])));
-    public static final BlockEntityType<CampEntity> CAMP_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
-            id("campfire"), BlockEntityType.Builder.of(CampEntity::new, CAMPFIRE).build(null));
+    public static final Block RESIN = Registry.register(BuiltInRegistries.BLOCK, id("resin"),
+            new ResinBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().sound(SoundType.HONEY_BLOCK)));
+    public static final Item RESIN_ITEM = Registry.register(BuiltInRegistries.ITEM, id("resin"),
+            new BlockItem(RESIN, new Item.Properties()));
+    public static final Item RESIN_TAR = Registry.register(BuiltInRegistries.ITEM, id("resin_tar"), new Item(new Item.Properties()));
+
+    // As slow as a bare hand in the normal game, and only 20 uses
+    private static final Tier HATCHET_TIER = new Tier() {
+        public int getUses() { return 20; }
+        public float getSpeed() { return 1.0F; }
+        public float getAttackDamageBonus() { return 0.0F; }
+        public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_WOODEN_TOOL; }
+        public int getEnchantmentValue() { return 5; }
+        public Ingredient getRepairIngredient() { return Ingredient.of(Items.FLINT); }
+    };
+    public static final Item HATCHET = Registry.register(BuiltInRegistries.ITEM, id("flint_hatchet"),
+            new AxeItem(HATCHET_TIER, new Item.Properties().attributes(DiggerItem.createAttributes(HATCHET_TIER, 3.0F, -3.2F))));
     public static final Item KINDLING = Registry.register(BuiltInRegistries.ITEM, id("kindling"), new Item(new Item.Properties()));
 
     private static ResourceLocation id(String path) {
@@ -70,19 +90,37 @@ public class Fire {
     }
 
     public static void register() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> entries.accept(KINDLING));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.accept(KINDLING);
+            entries.accept(RESIN_ITEM);
+            entries.accept(RESIN_TAR);
+            entries.accept(HATCHET);
+        });
+        // Raw meat can't be eaten. Raw fish still can
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            boolean raw = stack.is(Items.BEEF) || stack.is(Items.PORKCHOP) || stack.is(Items.CHICKEN)
+                    || stack.is(Items.MUTTON) || stack.is(Items.RABBIT);
+            return raw ? InteractionResultHolder.fail(stack) : InteractionResultHolder.pass(stack);
+        });
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (player.isSpectator()) return InteractionResult.PASS;
             boolean done = use(player, level, hand, hit.getBlockPos(), hit.getDirection());
             return done ? InteractionResult.sidedSuccess(level.isClientSide()) : InteractionResult.PASS;
         });
+        // Our campfires give 1 charcoal, and only once burned out
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+            if (level.isClientSide() || !(blockEntity instanceof CampfireBlockEntity)
+                    || !((CampData) blockEntity).simplestart$managed()) return true;
+            boolean burned = ((CampData) blockEntity).simplestart$burned();
+            level.destroyBlock(pos, false, player);
+            if (burned && !player.isCreative()) Block.popResource(level, pos, new ItemStack(Items.CHARCOAL));
+            return false;
+        });
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-            if (level.isClientSide() || player.isCreative()) return;
-            if (state.is(TINDER) && state.getValue(TinderBlock.STAGE) == 0) {
+            if (!level.isClientSide() && !player.isCreative()
+                    && state.is(TINDER) && state.getValue(TinderBlock.STAGE) == 0) {
                 Block.popResource(level, pos, new ItemStack(bark(state.getValue(TinderBlock.WOOD))));
-            }
-            if (state.is(CAMPFIRE) && state.getValue(CampBlock.BURNED)) {
-                Block.popResource(level, pos, new ItemStack(Items.CHARCOAL));
             }
         });
     }
@@ -111,8 +149,12 @@ public class Fire {
             }
             if (stage == 2 && held.is(KINDLING)) {
                 if (server) {
-                    level.setBlock(pos, CAMPFIRE.defaultBlockState().setValue(CampBlock.WOOD, state.getValue(TinderBlock.WOOD)), 3);
-                    if (level.getBlockEntity(pos) instanceof CampEntity camp) camp.setFuel(CampEntity.MINUTE);
+                    level.setBlock(pos, Blocks.CAMPFIRE.defaultBlockState()
+                            .setValue(CampfireBlock.FACING, player.getDirection())
+                            .setValue(CampHeat.HEAT, 2), 3);
+                    if (level.getBlockEntity(pos) instanceof CampfireBlockEntity camp) {
+                        ((CampData) camp).simplestart$manage(state.getValue(TinderBlock.WOOD), CampHeat.MINUTE);
+                    }
                     if (!player.isCreative()) held.shrink(1);
                 }
                 return true;
@@ -120,24 +162,43 @@ public class Fire {
             return false;
         }
 
-        if (state.is(CAMPFIRE)) {
-            if (state.getValue(CampBlock.STAGE) == 0) {
-                if (!striking) return false;
-                if (server && strike(player, (ServerLevel) level, pos, state.getValue(CampBlock.WOOD))
-                        && level.getBlockEntity(pos) instanceof CampEntity camp) {
-                    camp.setFuel(CampEntity.MINUTE);
+        if (state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE)) {
+            boolean lit = state.getValue(CampfireBlock.LIT);
+            if (!lit && striking && !state.getValue(CampfireBlock.WATERLOGGED)) {
+                if (server && level.getBlockEntity(pos) instanceof CampfireBlockEntity camp) {
+                    CampData data = (CampData) camp;
+                    if (strike(player, (ServerLevel) level, pos, data.simplestart$wood())) {
+                        level.setBlock(pos, state.setValue(CampfireBlock.LIT, true).setValue(CampHeat.HEAT, 2), 3);
+                        data.simplestart$manage(data.simplestart$wood(), CampHeat.MINUTE);
+                    }
                 }
                 return true;
             }
-            int minutes = fuelValue(held);
-            if (minutes == 0) return false;
-            if (server && level.getBlockEntity(pos) instanceof CampEntity camp
-                    && camp.fuel() + minutes * CampEntity.MINUTE <= CampEntity.MAX) {
-                camp.setFuel(camp.fuel() + minutes * CampEntity.MINUTE);
-                level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
-                if (!player.isCreative()) held.shrink(1);
+            // Empty hand takes cooked food
+            if (hand == InteractionHand.MAIN_HAND && held.isEmpty()) {
+                if (!(level.getBlockEntity(pos) instanceof CampfireBlockEntity camp)) return false;
+                if (!server) return false;
+                ItemStack food = ((CampData) camp).simplestart$take();
+                if (food.isEmpty()) return false;
+                player.getInventory().placeItemBackInInventory(food);
+                return true;
             }
-            return true;
+            int minutes = fuelValue(held);
+            if (minutes == 0 || !lit) return false;
+            // The client doesn't know which campfires burn fuel, so it just asks the server
+            if (!server) return true;
+            if (level.getBlockEntity(pos) instanceof CampfireBlockEntity camp) {
+                CampData data = (CampData) camp;
+                if (!data.simplestart$managed()) return false;
+                int total = data.simplestart$fuel() + minutes * CampHeat.MINUTE;
+                if (total <= CampHeat.MAX) {
+                    data.simplestart$setFuel(total);
+                    level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    if (!player.isCreative()) held.shrink(1);
+                }
+                return true;
+            }
+            return false;
         }
 
         // Put bark down on top of a solid block
