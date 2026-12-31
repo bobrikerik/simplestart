@@ -1,0 +1,13 @@
+{
+ "required": true,
+ "package": "simplestart.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [
+  "BlockBehaviourMixin",
+  "BrushItemMixin",
+  "BrushableMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}
