@@ -1,0 +1,176 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "south",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire_off",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lit": "true",
+    "heat": "0"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lit": "true",
+    "heat": "1|2"
+   },
+   "apply": {
+    "model": "simplestart:block/campfire_coals",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lit": "true",
+    "heat": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/small_flames",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire_off",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "true",
+    "heat": "0"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "true",
+    "heat": "1|2"
+   },
+   "apply": {
+    "model": "simplestart:block/campfire_coals",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lit": "true",
+    "heat": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/small_flames",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire_off",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lit": "true",
+    "heat": "0"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lit": "true",
+    "heat": "1|2"
+   },
+   "apply": {
+    "model": "simplestart:block/campfire_coals",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lit": "true",
+    "heat": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/small_flames",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "false"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire_off",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "true",
+    "heat": "0"
+   },
+   "apply": {
+    "model": "minecraft:block/campfire",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "true",
+    "heat": "1|2"
+   },
+   "apply": {
+    "model": "simplestart:block/campfire_coals",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lit": "true",
+    "heat": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/small_flames",
+    "y": 270
+   }
+  }
+ ]
+}
