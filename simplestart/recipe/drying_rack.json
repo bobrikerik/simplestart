@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S ",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "simplestart:drying_rack",
+  "count": 1
+ }
+}

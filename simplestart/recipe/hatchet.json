@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "FT",
+  "S "
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "T": {
+   "item": "simplestart:resin_tar"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "simplestart:flint_hatchet",
+  "count": 1
+ }
+}
