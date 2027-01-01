@@ -1,8 +1,9 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "l": "minecraft:block/campfire_log",
-  "particle": "minecraft:block/campfire_log"
+  "l": "minecraft:block/oak_log",
+  "e": "minecraft:block/oak_log_top",
+  "particle": "minecraft:block/oak_log"
  },
  "elements": [
   {
@@ -24,10 +25,10 @@
      "texture": "#l"
     },
     "north": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "south": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "east": {
      "texture": "#l"
@@ -56,10 +57,10 @@
      "texture": "#l"
     },
     "north": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "south": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "east": {
      "texture": "#l"
@@ -94,10 +95,10 @@
      "texture": "#l"
     },
     "east": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "west": {
-     "texture": "#l"
+     "texture": "#e"
     }
    }
   },
@@ -126,10 +127,10 @@
      "texture": "#l"
     },
     "east": {
-     "texture": "#l"
+     "texture": "#e"
     },
     "west": {
-     "texture": "#l"
+     "texture": "#e"
     }
    }
   }

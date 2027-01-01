@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DiggerItem;
@@ -131,9 +132,27 @@ public class Fire {
         BlockState state = level.getBlockState(pos);
         boolean server = !level.isClientSide();
         boolean striking = hand == InteractionHand.MAIN_HAND && held.is(Items.FLINT) && player.getOffhandItem().is(Items.QUARTZ);
+        boolean strikeable = (state.is(TINDER) && state.getValue(TinderBlock.STAGE) == 1)
+                || (state.getBlock() instanceof CampfireBlock && !state.getValue(CampfireBlock.LIT));
+        if (!server && striking && strikeable && !player.getCooldowns().isOnCooldown(Items.FLINT)) {
+            StrikeAnim.start = level.getGameTime();
+        }
 
         if (state.is(TINDER)) {
             int stage = state.getValue(TinderBlock.STAGE);
+            // Flint and steel or a fire charge lights the bark on the first try
+            if (stage < 2 && (held.is(Items.FLINT_AND_STEEL) || held.is(Items.FIRE_CHARGE))) {
+                if (server) {
+                    level.setBlock(pos, state.setValue(TinderBlock.STAGE, 2), 3);
+                    level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    if (held.is(Items.FIRE_CHARGE)) {
+                        if (!player.isCreative()) held.shrink(1);
+                    } else {
+                        held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                    }
+                }
+                return true;
+            }
             if (stage == 0 && held.is(Items.FLINT)) {
                 if (server) {
                     level.setBlock(pos, state.setValue(TinderBlock.STAGE, 1), 3);

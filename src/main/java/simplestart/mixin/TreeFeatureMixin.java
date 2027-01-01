@@ -37,7 +37,10 @@ public class TreeFeatureMixin {
                 if (p.getY() == origin.getY()) base++;
             }
         }
-        if (logs.isEmpty() || random.nextInt(10) != 0) return;
+        if (logs.isEmpty()) return;
+        // 2x2 trees: 1 in 5. Others: 1 in 10
+        boolean big = base >= 4;
+        if (random.nextInt(big ? 5 : 10) != 0) return;
 
         // No other resin within 16 blocks
         for (BlockPos p : BlockPos.betweenClosed(origin.offset(-16, -8, -16), origin.offset(16, 24, 16))) {
@@ -55,7 +58,7 @@ public class TreeFeatureMixin {
                 }
             }
         }
-        int count = base >= 4 ? 4 : 1;
+        int count = big ? 2 + random.nextInt(3) : 1;
         for (int i = 0; i < count && !spots.isEmpty(); i++) {
             int pick = random.nextInt(spots.size());
             level.setBlock(spots.remove(pick), states.remove(pick), 2);
