@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+      - run: rm -rf src && unzip -o update.zip
       - uses: actions/setup-java@v5
         with:
           distribution: microsoft
