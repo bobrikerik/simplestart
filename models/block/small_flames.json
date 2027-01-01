@@ -1,0 +1,94 @@
+{
+ "textures": {
+  "f": "minecraft:block/campfire_fire",
+  "particle": "minecraft:block/campfire_fire"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    3,
+    8
+   ],
+   "to": [
+    12,
+    11,
+    8
+   ],
+   "shade": false,
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "angle": 45,
+    "axis": "y",
+    "rescale": true
+   },
+   "faces": {
+    "north": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    3,
+    4
+   ],
+   "to": [
+    8,
+    11,
+    12
+   ],
+   "shade": false,
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "angle": 45,
+    "axis": "y",
+    "rescale": true
+   },
+   "faces": {
+    "east": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#f",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

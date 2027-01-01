@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "w": "simplestart:block/water",
+  "particle": "simplestart:block/water"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    9,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#w"
+    },
+    "down": {
+     "texture": "#w"
+    },
+    "north": {
+     "texture": "#w"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    }
+   }
+  }
+ ]
+}
