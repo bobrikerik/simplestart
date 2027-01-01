@@ -1,0 +1,19 @@
+{
+ "required": true,
+ "package": "simplestart.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": [
+  "BlockBehaviourMixin",
+  "BrushItemMixin",
+  "CampfireBlockMixin",
+  "CampfireEntityMixin",
+  "LightMixin",
+  "TreeFeatureMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ },
+ "client": [
+  "StrikeHandMixin"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SF",
+  "T "
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:feather"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "T": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "minecraft:brush",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:not",
+   "value": {
+    "condition": "fabric:true"
+   }
+  }
+ ],
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "minecraft:crafting_table"
+ }
+}

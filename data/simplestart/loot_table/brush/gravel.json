@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:archaeology",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:flint",
+     "weight": 65
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bone",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_nugget",
+     "weight": 5
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 20
+    }
+   ]
+  }
+ ]
+}
