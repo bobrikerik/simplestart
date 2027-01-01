@@ -1,0 +1,7 @@
+{
+ "parent": "simplestart:block/tub",
+ "textures": {
+  "t": "simplestart:block/dry_clay",
+  "particle": "simplestart:block/dry_clay"
+ }
+}

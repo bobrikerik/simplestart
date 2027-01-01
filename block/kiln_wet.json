@@ -1,0 +1,7 @@
+{
+ "parent": "simplestart:block/kiln",
+ "textures": {
+  "t": "minecraft:block/clay",
+  "particle": "minecraft:block/clay"
+ }
+}
