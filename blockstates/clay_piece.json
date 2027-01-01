@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "kind=0,dry=false,facing=north": {
+   "model": "simplestart:block/tub_wet",
+   "y": 0
+  },
+  "kind=0,dry=false,facing=east": {
+   "model": "simplestart:block/tub_wet",
+   "y": 90
+  },
+  "kind=0,dry=false,facing=south": {
+   "model": "simplestart:block/tub_wet",
+   "y": 180
+  },
+  "kind=0,dry=false,facing=west": {
+   "model": "simplestart:block/tub_wet",
+   "y": 270
+  },
+  "kind=0,dry=true,facing=north": {
+   "model": "simplestart:block/tub_dry",
+   "y": 0
+  },
+  "kind=0,dry=true,facing=east": {
+   "model": "simplestart:block/tub_dry",
+   "y": 90
+  },
+  "kind=0,dry=true,facing=south": {
+   "model": "simplestart:block/tub_dry",
+   "y": 180
+  },
+  "kind=0,dry=true,facing=west": {
+   "model": "simplestart:block/tub_dry",
+   "y": 270
+  },
+  "kind=1,dry=false,facing=north": {
+   "model": "simplestart:block/pot_wet",
+   "y": 0
+  },
+  "kind=1,dry=false,facing=east": {
+   "model": "simplestart:block/pot_wet",
+   "y": 90
+  },
+  "kind=1,dry=false,facing=south": {
+   "model": "simplestart:block/pot_wet",
+   "y": 180
+  },
+  "kind=1,dry=false,facing=west": {
+   "model": "simplestart:block/pot_wet",
+   "y": 270
+  },
+  "kind=1,dry=true,facing=north": {
+   "model": "simplestart:block/pot_dry",
+   "y": 0
+  },
+  "kind=1,dry=true,facing=east": {
+   "model": "simplestart:block/pot_dry",
+   "y": 90
+  },
+  "kind=1,dry=true,facing=south": {
+   "model": "simplestart:block/pot_dry",
+   "y": 180
+  },
+  "kind=1,dry=true,facing=west": {
+   "model": "simplestart:block/pot_dry",
+   "y": 270
+  },
+  "kind=2,dry=false,facing=north": {
+   "model": "simplestart:block/kiln_wet",
+   "y": 0
+  },
+  "kind=2,dry=false,facing=east": {
+   "model": "simplestart:block/kiln_wet",
+   "y": 90
+  },
+  "kind=2,dry=false,facing=south": {
+   "model": "simplestart:block/kiln_wet",
+   "y": 180
+  },
+  "kind=2,dry=false,facing=west": {
+   "model": "simplestart:block/kiln_wet",
+   "y": 270
+  },
+  "kind=2,dry=true,facing=north": {
+   "model": "simplestart:block/kiln_dry",
+   "y": 0
+  },
+  "kind=2,dry=true,facing=east": {
+   "model": "simplestart:block/kiln_dry",
+   "y": 90
+  },
+  "kind=2,dry=true,facing=south": {
+   "model": "simplestart:block/kiln_dry",
+   "y": 180
+  },
+  "kind=2,dry=true,facing=west": {
+   "model": "simplestart:block/kiln_dry",
+   "y": 270
+  }
+ }
+}

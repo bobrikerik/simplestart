@@ -1,0 +1,63 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "simplestart:block/tub"
+   }
+  },
+  {
+   "when": {
+    "water": "1",
+    "soak": "false"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_water_1"
+   }
+  },
+  {
+   "when": {
+    "water": "1",
+    "soak": "true"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_soak_1"
+   }
+  },
+  {
+   "when": {
+    "water": "2",
+    "soak": "false"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_water_2"
+   }
+  },
+  {
+   "when": {
+    "water": "2",
+    "soak": "true"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_soak_2"
+   }
+  },
+  {
+   "when": {
+    "water": "3",
+    "soak": "false"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_water_3"
+   }
+  },
+  {
+   "when": {
+    "water": "3",
+    "soak": "true"
+   },
+   "apply": {
+    "model": "simplestart:block/tub_soak_3"
+   }
+  }
+ ]
+}

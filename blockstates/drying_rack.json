@@ -1,0 +1,260 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_lower",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "lower",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "lower",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_upper",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "half": "upper",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_lower",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "lower",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "lower",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_upper",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "half": "upper",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_lower",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "lower",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "lower",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_upper",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "half": "upper",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "lower"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_lower",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "lower",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "lower",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_lower_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_upper",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "content": "1"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "half": "upper",
+    "content": "2"
+   },
+   "apply": {
+    "model": "simplestart:block/rack_hide_upper_2",
+    "y": 270
+   }
+  }
+ ]
+}
